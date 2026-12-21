@@ -244,7 +244,8 @@ h1 em,h2 em,h3 em{opacity:1!important}
 .tile:nth-child(2) .im{position:relative}
 .tile:nth-child(2) .im::after{content:"";position:absolute;pointer-events:none;width:44%;aspect-ratio:1;border-radius:50%;background:var(--red);right:-8%;bottom:-8%}
 .closing{position:relative}
-.closing::after{content:"";position:absolute;pointer-events:none;background:var(--red);mix-blend-mode:screen;left:6%;top:10%;width:20%;height:32%}
+.closing::after{content:"";position:absolute;pointer-events:none;background:var(--red);width:clamp(80px,11vw,150px);aspect-ratio:1;border-radius:50%;left:4%;top:8%}
+@media(max-width:860px){.closing::after{left:auto;right:6%}}
 .overview{background:var(--red);color:var(--dark)}
 .overview h2{color:var(--dark)}
 .overview .imp{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
