@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berlin Archive (red)</title>
+<meta name="claude:search" content="A shared trip planner for a few days in Berlin over New Year. Paste places from Google Maps and they sort themselves into categories like second hand, records, jazz or cinema, browse curated ideas, and lay everything out in a day-by-day program. Editorial museum look in cobalt blue and red with archive photos, like an exhibition programme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#EEEDE8,#0D1236);--ink:light-dark(#191919,#E8E5DD);--muted:light-dark(#5F5C56,#A7ACCB);
+  --blue:light-dark(#1A3AD0,#93A5FF);--cobalt:#1A3AD0;--red:#E23A20;--rule:light-dark(rgba(25,25,25,.85),rgba(232,229,221,.7));
+  --hair:light-dark(rgba(25,25,25,.16),rgba(232,229,221,.18));--field:light-dark(rgba(25,25,25,.05),rgba(232,229,221,.06));
+  --serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"Neue Haas Grotesk Text Pro","Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.045em;margin:0;color:var(--blue)}
+h4{font-family:var(--serif);font-weight:400;letter-spacing:0}
+h1 em,h2 em,h3 em{font-family:var(--sans);font-style:normal;font-weight:500;letter-spacing:-.03em;color:inherit}
+.mut{color:var(--muted)}
+
+/* Bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--hair)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.mark{display:flex;gap:5px}.mark i{width:13px;height:13px;border-radius:50%;background:var(--cobalt)}.mark i:nth-child(2){background:var(--red)}.mark i:nth-child(3){background:var(--ink)}
+.tabs{display:flex;gap:22px;margin-left:auto}
+.tabs a[aria-current=page]{}
+.tabs a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:13px;padding:6px 0;border-bottom:1.5px solid transparent}
+.tabs a[aria-current=page]{color:var(--blue);border-color:var(--red)}
+.sm-btn{min-height:34px;padding:0 14px;font-size:13px}
+.imp{background:#EDEAE2;border-color:#EDEAE2;color:var(--cobalt);justify-self:start}
+.add.flash h3{animation:fl 1.2s}@keyframes fl{30%{color:var(--red)}}
+.me{display:flex;gap:4px;align-items:center;font-size:12.5px}
+.me button{border:1px solid var(--hair);background:none;border-radius:99px;padding:0 12px;min-height:32px;cursor:pointer;color:var(--muted);font-size:12.5px}
+.me button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+
+/* Hero */
+.hero{position:relative;padding-top:40px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero-side{display:grid;gap:18px}
+.hero h1{font-size:clamp(60px,12vw,170px);line-height:.84;letter-spacing:-.06em;text-transform:uppercase}
+.hero h1 em{display:block;text-transform:none;font-size:.3em;line-height:1.05;margin-top:.22em}
+.hero p{margin:0;font-size:13.5px;max-width:34ch}
+.hero .dates{font-size:26px;font-weight:500;letter-spacing:-.03em;color:var(--blue);line-height:1.1;margin-bottom:10px}
+.gate{position:relative;width:100%;max-width:480px;margin-left:-14%}
+.gate .sun{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:var(--red);right:6%;top:-2%}
+.gate img{position:relative;width:100%;filter:grayscale(1) contrast(1.15)}
+.plates{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;margin-top:34px;position:relative;z-index:2}
+.plates .big{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--cobalt)}
+.plates .big img{width:100%;height:100%;object-fit:cover}
+.plates .big::after{content:"";position:absolute;left:14%;top:16%;width:34%;height:48%;background:var(--red);mix-blend-mode:multiply}
+.plates .col{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px}
+.plates .small{overflow:hidden;min-height:180px}
+.plates .small img{width:100%;height:100%;object-fit:cover}
+.overview{background:var(--cobalt);color:#EDEAE2;padding:22px 24px 20px;display:grid;gap:14px}
+.overview h2{color:#EDEAE2;font-size:28px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.overview h2 i{font-size:20px}
+.overview p{margin:0;font-size:13.5px;max-width:40ch;opacity:.9}
+.nums{display:flex;gap:28px}
+.nums b{display:block;font-weight:700;letter-spacing:-.05em;font-size:52px;line-height:1}
+.nums span{font-size:12px;opacity:.8}
+
+/* Views */
+.view{display:none;padding:64px 0 40px}.view.on{display:block}
+.h2{font-size:clamp(42px,7.4vw,84px);text-transform:uppercase;line-height:.88;letter-spacing:-.055em}
+.h2 em{text-transform:none;font-size:.32em;margin-left:12px;display:inline-block;vertical-align:.5em;opacity:.55}
+
+/* Add strip */
+.add{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding-bottom:48px;margin-bottom:56px;border-bottom:1px solid var(--rule)}
+.add h3{font-size:clamp(30px,4vw,44px);line-height:1;margin-bottom:16px}
+.add h3 em{font-weight:700;letter-spacing:-.045em}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:13.5px;max-width:42ch}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr)}
+.steps i{color:var(--red);font-size:16px;margin-top:2px}
+label.lab{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+textarea,input[type=text],input[type=time],select{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;border-radius:0;padding:10px 0;font-size:16px}
+textarea{min-height:120px;resize:vertical;background:var(--field);padding:12px 14px;border-bottom:1.5px solid var(--blue)}
+textarea::placeholder,input::placeholder{color:var(--muted)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:18px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 6px center/5px 5px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right 1px center/5px 5px no-repeat}
+.acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:1px solid var(--blue);border-radius:99px;background:var(--blue);color:var(--bg);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;color:var(--blue);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;position:relative}
+.link input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.preview{display:grid;gap:4px;margin-top:18px}
+.prow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 36px;gap:16px;align-items:end}
+.prow small{grid-column:1/-1;color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin-bottom:8px}
+.x{width:36px;height:36px;border:0;background:none;cursor:pointer;color:var(--muted);font-size:18px}
+
+/* Filters */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:22px 0 8px;scrollbar-width:none}
+.pill{flex:none;border:1px solid var(--hair);background:none;color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;cursor:pointer;font-size:13px;white-space:nowrap}
+.pill sup{color:var(--muted);margin-left:3px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill[aria-pressed=true] sup{color:inherit;opacity:.7}
+.listhead{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.search{max-width:260px;font-size:15px}
+
+/* Groups */
+.group{margin-top:56px}
+.group>header{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.group h3{font-size:clamp(30px,4.4vw,46px);text-transform:uppercase;line-height:.95}
+.group h3 em{text-transform:none;font-size:.42em;margin-left:4px;opacity:.55}
+.group .n{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.item{padding:20px 0 16px}
+.item+.item{}
+.item .nm{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:var(--serif);font-size:27px;line-height:1.08;color:var(--ink)}
+.item .nm i{color:var(--red);font-size:18px;vertical-align:3px;margin-right:4px}
+.item.done .nm{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.item .sub{font-size:12.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+.ctl select{width:auto;font-size:13px;padding:4px 18px 4px 0;border-bottom:1px solid var(--hair);min-height:32px}
+.ctl .ic{margin-left:auto;display:flex;gap:2px}
+.ib{width:38px;height:38px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;font-size:19px;border-radius:99px;text-decoration:none;transition:color .15s,background .15s}
+.ib:hover{color:var(--blue);background:var(--field)}
+.ib[aria-pressed=true]{color:var(--red)}
+.ib.ok[aria-pressed=true]{color:var(--blue)}
+.empty{padding:60px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.empty img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.empty h3{font-size:36px;line-height:1.05;margin-bottom:10px}
+.empty p{margin:0;max-width:40ch}
+
+/* Ideas */
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:34px}
+.tile{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.tile .im{overflow:hidden;background:var(--cobalt)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.tile:hover img{transform:scale(1.04)}
+.tile .cap{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding-top:8px}
+.tile .cap b{font-weight:500;color:var(--blue)}
+.tile[aria-pressed=true] .cap b{color:var(--red)}
+.tile[aria-pressed=true] .im{outline:3px solid var(--red);outline-offset:-3px}
+.t1{grid-column:span 5}.t1 .im{aspect-ratio:4/5}
+.t2{grid-column:span 4}.t2 .im{aspect-ratio:1}
+.t3{grid-column:span 3}.t3 .im{aspect-ratio:3/4}
+.idx{margin-top:56px}
+.idx>header{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;padding-top:16px;border-top:1px solid var(--rule)}
+.idx h3{font-size:clamp(34px,4.6vw,52px);text-transform:uppercase;line-height:.92;position:sticky;top:84px}
+.idx h3 em{display:block;text-transform:none;font-size:.36em;margin-top:10px;line-height:1.2;opacity:.55}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:30px}
+.entry h4{font-size:25px;line-height:1.08;color:var(--ink)}
+.entry .where{font-size:12px;color:var(--muted);margin:4px 0 8px}
+.entry p{margin:0;font-size:13.5px;max-width:46ch}
+.entry .acts{margin-top:10px;gap:18px}
+.entry .on{font-size:13px;color:var(--red);display:inline-flex;gap:6px;align-items:center}
+
+/* Program */
+.prog-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.year{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.06em;color:var(--blue);line-height:1}
+.year small{letter-spacing:0;font-weight:400;font-size:12px;color:var(--muted);margin-left:8px;vertical-align:middle}
+.days{margin-top:30px;border-top:1px solid var(--rule)}
+.day{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--hair)}
+.day .d{font-size:60px;font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--blue)}
+.day .w{font-size:13px;margin-top:8px}
+.day .note{font-size:14px;color:var(--muted);margin-top:12px;max-width:32ch;line-height:1.4}
+.day.nye{background:var(--red);color:#fff;border:0;padding:30px clamp(16px,3vw,32px);margin:0 calc(-1*clamp(16px,3vw,32px))}
+.day.nye .d,.day.nye .note,.day.nye .w,.day.nye .row .t,.day.nye .row .c,.day.nye .free{color:#fff}
+.day.nye .row{border-color:rgba(255,255,255,.4)}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,150px) 90px;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair)}
+.row:first-child{padding-top:4px}
+.row .t{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row button{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:var(--serif);font-size:22px;line-height:1.1;color:inherit}
+.row .c{font-size:12.5px;color:var(--muted)}
+.row .s{font-size:12px;color:var(--muted);text-align:right}
+.free{font-size:13.5px;color:var(--muted);padding:6px 0}
+.later{margin-top:70px}
+.later .items{margin-top:8px}
+
+/* Closing band */
+.closing{margin-top:40px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:440px}
+.closing img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.closing p{margin:0;background:var(--cobalt);color:#EDEAE2;padding:clamp(24px,4vw,48px);font-size:clamp(32px,4vw,56px);font-weight:700;letter-spacing:-.05em;line-height:.98;display:flex;align-items:flex-end}
+footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0 48px;font-size:12px;color:var(--muted)}
+footer a{color:inherit}
+
+/* Sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(15,20,56,.5);display:none;align-items:center;justify-content:center;padding:16px}
+.sheet.on{display:flex}
+.sheet form{background:var(--bg);width:min(540px,100%);max-height:90vh;overflow:auto;padding:28px;display:grid;gap:16px;border-top:8px solid var(--red)}
+.sheet h3{font-size:38px;line-height:1}
+.sheet label{font-size:12.5px;color:var(--muted);display:grid;gap:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.signin{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;padding:24px}
+.signin-in{max-width:420px;display:grid;gap:16px;justify-items:start}
+.signin-in img{width:260px;filter:grayscale(1)}
+.signin-in h2{font-size:clamp(52px,12vw,84px);text-transform:uppercase;line-height:.88}
+.signin-in p{margin:0}
+.signin .err{color:var(--red);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;z-index:60;background:var(--ink);color:var(--bg);border-radius:99px;padding:10px 20px;font-size:14px;display:flex;gap:14px;align-items:center;pointer-events:none;max-width:calc(100% - 32px);transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:none;border:0;color:var(--red);font-weight:600;cursor:pointer;min-height:32px}
+.status{display:none;font-size:13px;color:var(--red);padding:12px 0 0}
+.status.on{display:block}
+
+@media(max-width:860px){
+  .tabs{gap:14px}
+  .hero-top,.plates,.add,.empty,.idx>header,.day,.closing{grid-template-columns:minmax(0,1fr)}
+  .gate{width:86%;margin:0 0 0 auto}
+  .items,.entries{grid-template-columns:minmax(0,1fr)}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .t1,.t2,.t3{grid-column:span 1}.t1 .im,.t2 .im,.t3 .im{aspect-ratio:4/5}
+  .idx h3{position:static}
+  .day{gap:12px}.day .d{font-size:44px}
+  .row{grid-template-columns:48px minmax(0,1fr) auto}.row .s{display:none}
+  .add{gap:24px}
+}
+@media(max-width:520px){.bar .wrap{gap:10px}.tabs{gap:12px}.me span{display:none}.me button{padding:0 9px}#imp-top{padding:0 10px}#imp-top i{display:none}.tabs a{font-size:12.5px}.mark{display:none}}
+@media(prefers-reduced-motion:reduce){.toast,.tile img,.btn{transition:none}}
+
+/* ===== Version 2: red monochrome ===== */
+:root{--bg:light-dark(#DDD9D1,#1B1918);--ink:light-dark(#E8341F,#FF5A43);--muted:light-dark(#E8341F,#FF5A43);
+  --blue:light-dark(#E8341F,#FF5A43);--cobalt:#E8341F;--red:#E8341F;--dark:#1B1918;
+  --rule:light-dark(#E8341F,#FF5A43);--hair:light-dark(rgba(232,52,31,.45),rgba(255,90,67,.45));--field:light-dark(rgba(232,52,31,.07),rgba(255,90,67,.08))}
+body{font-size:14.5px}
+.mut,.sub,.where,.note,.n,.cap span,.hero p,.steps,label.lab,.free,.row .t,.row .c,.row .s{color:var(--ink)!important;opacity:.85}
+h1,h2,h3{letter-spacing:-.04em}
+h1 em,h2 em,h3 em{opacity:1!important}
+.mark i,.mark i:nth-child(2),.mark i:nth-child(3){background:var(--red)}
+.mark i:nth-child(2){background:none;border:1.5px solid var(--red)}
+.tabs a{color:var(--ink);opacity:.6;text-transform:uppercase;font-size:11.5px;font-weight:500;letter-spacing:.02em}
+.tabs a[aria-current=page]{opacity:1}
+.me button{border-color:var(--hair);color:var(--ink)}
+.me button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+#imp-top{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
+.gate .sun{display:none}
+.gate img{filter:grayscale(1) contrast(1.1)}
+.hero h1{font-size:clamp(56px,11vw,150px)}
+.hero .dates{color:var(--ink)}
+.plates .big::after{display:none}
+.overview{background:var(--red);color:var(--dark)}
+.overview h2{color:var(--dark)}
+.overview .imp{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
+.btn{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
+.link{color:var(--ink)}
+textarea{border-bottom-color:var(--red)}
+.pill{border-color:var(--hair);color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.item .nm,.entry h4,.row button{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+.item .nm{font-size:24px}.entry h4{font-size:22px}.row button{font-size:17px;text-transform:uppercase;letter-spacing:-.01em}
+.ib{color:var(--ink)}
+.ib[aria-pressed=true],.ib.ok[aria-pressed=true]{color:var(--dark)}
+.tile .cap b,.tile[aria-pressed=true] .cap b{color:var(--ink)}
+.tile .im{background:var(--dark)}
+.tile[aria-pressed=true] .im{outline-color:var(--dark)}
+.tile .cap{text-transform:uppercase;font-size:11px;letter-spacing:.02em}
+.entry .on{color:var(--dark)}
+/* Program as a red ruled table */
+.days{border-top:1.5px solid var(--rule)}
+.day{border-bottom:1px solid var(--rule)}
+.day .d{color:var(--ink)}
+.row{border-bottom:1px solid var(--hair)}
+.day.nye{background:var(--red);color:var(--dark)}
+.day.nye .d,.day.nye .note,.day.nye .w,.day.nye .row .t,.day.nye .row .c,.day.nye .free,.day.nye .row button{color:var(--dark)!important}
+.day.nye .row{border-color:rgba(27,25,24,.35)}
+.closing p{background:var(--red);color:var(--dark)}
+.sheet form{border-top-color:var(--red)}
+.toast{background:var(--dark);color:#DDD9D1}
+.signin-in img{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#list" data-v="list">Our list</a>
+    <a href="#ideas" data-v="ideas">Ideas</a>
+    <a href="#program" data-v="program">Program</a>
+  </nav>
+  <a class="btn red sm-btn" href="#import" id="imp-top"><i class="ph ph-google-logo" aria-hidden="true"></i>Import</a>
+  <div class="me" role="group" aria-label="Who is adding"><span class="mut">I'm</span><button type="button" data-me="Julian" aria-pressed="false">Julian</button><button type="button" data-me="Lili" aria-pressed="false">Lili</button></div>
+</div></div>
+
+<header class="wrap hero">
+  <div class="hero-top">
+    <h1>Berlin<br>Archive<em>New Year's, together</em></h1>
+    <div class="hero-side"><div class="gate" aria-hidden="true"><div class="sun"></div><img src="../img/tor-cutout.png" alt=""></div><div><div class="dates">Dec 31 to Jan 5</div><p>Everything Julian and Lili want to see, hear and eat in Berlin. Paste from Google Maps, tick off, plan the days.</p></div></div>
+  </div>
+  <div class="plates">
+    <div class="big"><img src="../img/bw/alex-bahnhof.jpg" alt="The old station hall at Alexanderplatz, archive photograph"></div>
+    <div class="col">
+      <div class="small"><img src="../img/bw/pariser-platz-1886.jpg" alt="Pariser Platz and the Brandenburg Gate in 1886"></div>
+      <div class="overview">
+        <h2>Overview<i class="ph ph-arrow-down-right" aria-hidden="true"></i></h2>
+        <p>Whatever one of you adds shows up for the other right away.</p>
+        <a class="btn imp" href="#import"><i class="ph ph-google-logo" aria-hidden="true"></i>Import from Google Maps</a>
+        <div class="nums"><div><b id="st-all">0</b><span>places</span></div><div><b id="st-plan">0</b><span>planned</span></div><div><b id="st-done">0</b><span>done</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="status" id="status" role="status"></div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-list" aria-label="Our list">
+    <div class="add" id="import">
+      <div>
+        <h3>Paste from <em>Google Maps</em></h3>
+        <ul class="steps">
+          <li><i class="ph ph-share-network" aria-hidden="true"></i><span>Open a place in Google Maps, tap Share, then Copy.</span></li>
+          <li><i class="ph ph-clipboard-text" aria-hidden="true"></i><span>Paste it here. Several links at once work too.</span></li>
+          <li><i class="ph ph-file-csv" aria-hidden="true"></i><span>Whole saved lists: export “Saved” in Google Takeout and upload the CSV.</span></li>
+        </ul>
+      </div>
+      <div>
+        <label class="lab" for="paste">Link, shared text or just a name</label>
+        <textarea id="paste" placeholder="Hard Wax&#10;https://maps.app.goo.gl/..."></textarea>
+        <div class="acts">
+          <button type="button" class="btn" id="parse"><i class="ph ph-magic-wand" aria-hidden="true"></i>Read places</button>
+          <span class="link"><i class="ph ph-upload-simple" aria-hidden="true"></i>Upload Takeout CSV<input type="file" id="csv" accept=".csv,text/csv" aria-label="Upload a Google Takeout CSV file"></span>
+        </div>
+        <div class="preview" id="preview"></div>
+        <div class="acts" id="prev-acts" hidden><button type="button" class="btn red" id="save-all">Save all</button><button type="button" class="link" id="clear-prev">Discard</button></div>
+      </div>
+    </div>
+
+    <div class="listhead"><h2 class="h2">Our list<em id="list-count"></em></h2><input type="text" id="q" class="search" placeholder="Search the list" aria-label="Search the list"></div>
+    <div class="filters" id="chips"></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="view" id="v-ideas" aria-label="Ideas">
+    <h2 class="h2">Collected<br>ideas<em>picked for your taste</em></h2>
+    <div class="mosaic" id="mosaic"></div>
+    <div id="sugg"></div>
+  </section>
+
+  <section class="view" id="v-program" aria-label="Program">
+    <div class="prog-top"><h2 class="h2">Program</h2><div class="year">2026/27<small>six days</small></div></div>
+    <div class="days" id="days"></div>
+    <div class="later group"><header><h3>Not planned yet</h3><span class="n" id="un-n"></span></header><div class="items" id="unplanned"></div></div>
+  </section>
+</main>
+
+<div class="wrap">
+  <div class="closing"><img src="../img/parochialstrasse-1831.jpg" alt="Parochialstraße in Berlin, painted by Eduard Gaertner in 1831" loading="lazy"><p>Six days, one city, all the places we've been saving.</p></div>
+  <footer><span>Images from the Internet Archive, including Tekniska museet Stockholm and The Met Open Access (Eduard Gaertner, 1831 and 1847).</span><a href="https://archive.org/details/image?tab=collection&amp;query=berlin">archive.org</a></footer>
+</div>
+
+<div class="sheet" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-h">
+  <form id="edit">
+    <h3 id="dlg-h">Edit place</h3>
+    <label>Name<input type="text" id="e-name" required></label>
+    <label>Note or address<input type="text" id="e-note"></label>
+    <div class="two"><label>Category<select id="e-cat"></select></label><label>Google Maps link<input type="text" id="e-url"></label></div>
+    <div class="two"><label>Day<select id="e-day"></select></label><label>Time of day<select id="e-slot"></select></label></div>
+    <label>Time (optional)<input type="time" id="e-time"></label>
+    <div class="acts"><button class="btn" type="submit">Save</button><button class="link" type="button" id="e-cancel">Cancel</button><button class="link" type="button" id="e-del" style="margin-left:auto;color:var(--red)"><i class="ph ph-trash" aria-hidden="true"></i>Delete</button></div>
+  </form>
+</div>
+<div class="signin" id="gate" hidden>
+  <div class="signin-in">
+    <img src="../img/tor-cutout.png" alt="">
+    <h2>Berlin<br>Archive</h2>
+    <p>The shared list for Julian and Lili. Sign in with your Google account to see and add places.</p>
+    <button type="button" class="btn red" id="gate-btn"><i class="ph ph-google-logo" aria-hidden="true"></i>Sign in with Google</button>
+    <p class="err" id="gate-err" role="alert"></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><span id="toast-t"></span><button type="button" id="toast-undo" hidden>Undo</button></div>
+
+<script type="module">
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+const CATS=[
+ {id:'second',en:'Second hand',de:'Vintage and flea markets',img:'../img/bw/hackescher-markt-1910.jpg'},
+ {id:'platten',en:'Records',de:'Vinyl shops',img:'../img/bw/strasse-1910-red.jpg'},
+ {id:'analog',en:'Analog',de:'Cameras and film',img:'../img/bw/pariser-platz-1886.jpg'},
+ {id:'kunst',en:'Art',de:'Exhibitions',img:'../img/parochialstrasse-1831.jpg'},
+ {id:'erlebnis',en:'Experience',de:'Immersive shows',img:'../img/bw/nationaltheater-skizze.jpg'},
+ {id:'jazz',en:'Jazz & live',de:'Live music',img:'../img/bw/schoeneberg-1910.jpg'},
+ {id:'club',en:'Club',de:'Electronic music',img:'../img/bw/alex-bahnhof.jpg'},
+ {id:'kino',en:'Cinema',de:'Film nights',img:'../img/bw/gate-1901.jpg'},
+ {id:'kultur',en:'Culture',de:'Landmarks and memory',img:'../img/dom-postkarte.jpg'},
+ {id:'essen',en:'Food',de:'Honest and cheap',img:'../img/ephraim-palais-1847.jpg'},
+ {id:'snack',en:'Snacks',de:'Cafés and sweets',img:'../img/bw/markt-detail.jpg'},
+ {id:'bar',en:'Bars',de:'Drinks',img:'../img/bw/strasse-1910.jpg'},
+ {id:'mehr',en:'Misc',de:'Everything else',img:'../img/bw/hackescher-markt-1910.jpg'}];
+const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const RULES=[
+ ['erlebnis',/dark matter|futurium|liquidrom|escape|immersiv|illuseum|spionage|computerspiel|experience|planetarium/],
+ ['club',/berghain|panorama ?bar|tresor|sisyphos|about ?blank|kater blau|wilde renate|\bohm\b|\brso\b|club|techno|\brave\b|bcco|kit ?kat|watergate/],
+ ['kino',/\bkino|cinema|babylon|filmpalast|zoo palast|yorck|\bdelphi\b|filmtheater|lichtspiel/],
+ ['platten',/record|platten|vinyl|hard ?wax|dodo beach|space hall|\boye\b|schallplatt/],
+ ['analog',/fotoimpex|photoautomat|lomograph|kamera|camera|analog|film ?lab|fotolabor|photo ?lab/],
+ ['second',/vintage|second ?hand|humana|flohmarkt|flea|kilo|thrift|trödel|antik|made in berlin|pick ?n ?weight|retro/],
+ ['jazz',/jazz|a-?trane|b-?flat|quasimodo|zig ?zag|donau ?115|\blive\b|konzert|concert|\blido\b|so ?36|badehaus|kantine|philharmonie|columbiahalle|astra/],
+ ['kunst',/galerie|gallery|museum|kunst|\bart\b|sammlung|collection|ausstellung|exhibition|bauhaus|c\/o berlin|kw institute|boros|gropius|nationalgalerie|hamburger bahnhof|fotografie|photography/],
+ ['essen',/restaurant|kebab|kebap|döner|doner|imbiss|curry|ramen|\bpho\b|noodle|nudel|pizza|burger|falafel|sushi|küche|kitchen|bistro|\bfood|markthalle|vietnam|grill|dumpling|\bthai|indisch|indian|trattoria|osteria|dong xuan|zola/],
+ ['snack',/caf[eé]|coffee|kaffee|bakery|bäcker|donut|cake|kuchen|\beis\b|gelato|ice cream|roast|\bbrot|croissant|matcha|\btea\b|\btee\b|patisserie|konditorei|waffel|crêpe|elephant/],
+ ['bar',/\bbar\b|kneipe|\bpub\b|weinbar|wine|cocktail|späti|brauerei|brewery|tap ?room/],
+ ['kultur',/theater|theatre|\boper|opera|volksbühne|bühne|gedenk|memorial|mauer|\btor\b|\bgate\b|\bdom\b|kirche|church|palast|schloss|palace|turm|tower|\bpark\b|platz|feld\b|denkmal|monument|reichstag|museumsinsel|silvester/]];
+const guess=t=>{t=(t||'').toLowerCase();for(const [c,r] of RULES)if(r.test(t))return c;return 'mehr'};
+
+const DAYS=[
+ {id:'d31',d:'31.12',w:'Thursday, New Year’s Eve',nye:1,note:'Shops close early. Fireworks on every corner after midnight, clubs run into New Year’s Day.'},
+ {id:'d01',d:'01.01',w:'Friday, New Year’s Day',note:'Public holiday: shops closed, some museums and restaurants open. Good for Liquidrom, a film, a walk on Tempelhofer Feld.'},
+ {id:'d02',d:'02.01',w:'Saturday',note:'Everything open. The day for second hand, record shops and Fotoimpex.'},
+ {id:'d03',d:'03.01',w:'Sunday',note:'Shops closed, flea markets on: Arkonaplatz, Boxhagener Platz. Museums open.'},
+ {id:'d04',d:'04.01',w:'Monday',note:'Many museums close on Mondays. Better for shops, food, cinema and jazz.'},
+ {id:'d05',d:'05.01',w:'Tuesday, heading home',note:'One last round and snacks for the train.'}];
+const SLOTS=['Morning','Midday','Afternoon','Evening','Night'];
+const SLOT_OLD={Morgens:'Morning',Mittags:'Midday',Nachmittags:'Afternoon',Abends:'Evening',Nachts:'Night'};
+const slotOf=i=>SLOT_OLD[i.slot]||i.slot||'';
+
+const SUGG=[
+ ['humana','second','Humana Second Hand','Friedrichshain, Frankfurter Tor','A huge second hand department store over several floors, well sorted and cheap.','Humana Second Hand Frankfurter Tor Berlin'],
+ ['arkona','second','Arkonaplatz flea market','Mitte, Sundays','Small Sunday market heavy on vintage furniture, design pieces, records and old cameras.','Flohmarkt am Arkonaplatz Berlin'],
+ ['boxi','second','Boxhagener Platz flea market','Friedrichshain, Sundays','Smaller and calmer Sunday market with lots of private stalls.','Flohmarkt Boxhagener Platz Berlin'],
+ ['hardwax','platten','Hard Wax','Kreuzberg, Paul-Lincke-Ufer','The legendary techno and dub record shop, tucked away in a backyard. A must for your BCCO taste.','Hard Wax Paul-Lincke-Ufer Berlin'],
+ ['spacehall','platten','Space Hall','Kreuzberg, Zossener Straße','Huge record shop across several rooms, strong on electronic but stocks everything.','Space Hall Zossener Straße Berlin'],
+ ['dodo','platten','Dodo Beach','Schöneberg','Used records across all genres, great for digging through soul, jazz and pop.','Dodo Beach Records Berlin'],
+ ['oye','platten','OYE Records','Prenzlauer Berg','House, disco, jazz and soul in a small shop with a DJ crowd.','OYE Records Berlin'],
+ ['fotoimpex','analog','Fotoimpex','Mitte, Alte Schönhauser Straße','Shop for analog photography: film, cameras and darkroom supplies.','Fotoimpex Berlin'],
+ ['photoautomat','analog','Photoautomat','e.g. Kastanienallee','Old analog photo booths around the city. Four black and white frames to take home, the perfect souvenir for two.','Photoautomat Kastanienallee Berlin'],
+ ['co','analog','C/O Berlin','Charlottenburg, Amerika Haus','An exhibition house just for photography, close to Zoo station.','C/O Berlin Amerika Haus'],
+ ['hbf','kunst','Hamburger Bahnhof','National Gallery of Contemporary Art','Contemporary art in a former railway terminus with enormous halls.','Hamburger Bahnhof Berlin'],
+ ['nng','kunst','Neue Nationalgalerie','Kulturforum','Mies van der Rohe’s glass pavilion with 20th century art.','Neue Nationalgalerie Berlin'],
+ ['boros','kunst','Boros Collection','Mitte, inside a bunker','Contemporary art in a wartime bunker, guided tours only and booked ahead.','Sammlung Boros Berlin'],
+ ['kw','kunst','KW Institute for Contemporary Art','Mitte, Auguststraße','Changing shows of young contemporary art, with a café in the courtyard.','KW Institute for Contemporary Art Berlin'],
+ ['gropius','kunst','Gropius Bau','Kreuzberg','Large changing exhibitions in a grand old building.','Gropius Bau Berlin'],
+ ['hkw','kunst','Haus der Kulturen der Welt','Tiergarten','Exhibitions, talks and concerts on global culture in the “pregnant oyster” building.','Haus der Kulturen der Welt Berlin'],
+ ['darkmatter','erlebnis','Dark Matter','Lichtenberg','Walk-through light and sound installation by Christopher Bauder in an old factory hall. Book a time slot.','Dark Matter Berlin'],
+ ['liquidrom','erlebnis','Liquidrom','Kreuzberg','Thermal pool with music under water and light projections. Ideal for New Year’s Day.','Liquidrom Berlin'],
+ ['futurium','erlebnis','Futurium','by the main station','Hands-on museum about the future, free entry.','Futurium Berlin'],
+ ['atrane','jazz','A-Trane','Charlottenburg','Small, well known jazz club with an international lineup.','A-Trane Jazzclub Berlin'],
+ ['bflat','jazz','b-flat','Mitte, Dircksenstraße','Jazz bar with concerts and jam sessions near Hackescher Markt.','b-flat Jazz Berlin'],
+ ['donau','jazz','Donau115','Neukölln','Tiny bar with live jazz, you sit right next to the band.','Donau115 Berlin'],
+ ['zigzag','jazz','Zig Zag Jazz Club','Schöneberg','Cosy jazz club with concerts most nights.','Zig Zag Jazz Club Berlin'],
+ ['quasimodo','jazz','Quasimodo','Charlottenburg','Basement club under the Delphi cinema for jazz, soul and funk.','Quasimodo Berlin'],
+ ['kantine','jazz','Kantine am Berghain','Friedrichshain','Small concert room next to Berghain for indie and live electronic acts.','Kantine am Berghain'],
+ ['panke','jazz','Panke','Wedding','Small club and concert space in a backyard, from jazz and soul nights to hip hop.','Panke Culture Berlin'],
+ ['berghain','club','Berghain / Panorama Bar','Friedrichshain','New Year is traditionally one long weekend here. The door stays unpredictable.','Berghain Berlin'],
+ ['sisyphos','club','Sisyphos','Rummelsburg','Party grounds in an old factory, New Year’s parties often run for days.','Sisyphos Berlin'],
+ ['blank','club','://about blank','Friedrichshain, Ostkreuz','Collective-run club with good techno and house, more relaxed than Berghain.','about blank Berlin'],
+ ['rso','club','RSO','Schöneweide','Techno club in a raw industrial building out in Schöneweide, worth the ride for a long night.','RSO Berlin'],
+ ['bcco','club','BCCO dates','Resident Advisor','You like BCCO: check their party dates over the holidays on Resident Advisor or their own channels.','',"https://ra.co/events/de/berlin"],
+ ['babylon','kino','Babylon','Mitte, Rosa-Luxemburg-Platz','Old cinema with silent films and a live organ on the program, plus classics and retrospectives.','Kino Babylon Berlin'],
+ ['international','kino','Kino International','Karl-Marx-Allee','A 1960s East German premiere cinema with a panorama window and a bar upstairs.','Kino International Berlin'],
+ ['delphi','kino','Delphi Filmpalast','Charlottenburg','A grand picture palace from 1949, many films in the original language.','Delphi Filmpalast Berlin'],
+ ['ilkino','kino','Il Kino','Neukölln','Small arthouse cinema with a café, films mostly in the original with subtitles.','Il Kino Berlin'],
+ ['tempelhof','kultur','Tempelhofer Feld','Neukölln and Tempelhof','The old airfield as a vast park. A New Year’s walk down the runway.','Tempelhofer Feld Berlin'],
+ ['silentgreen','kultur','silent green Kulturquartier','Wedding','A former crematorium turned into a venue for concerts, film and art. Check what is on.','silent green Kulturquartier Berlin'],
+ ['volksbuehne','kultur','Volksbühne','Rosa-Luxemburg-Platz','Berlin’s most stubborn theatre, often wild staging and good concerts too.','Volksbühne Berlin'],
+ ['nyehill','kultur','Fireworks from a hill','Volkspark Friedrichshain or Viktoriapark','Skip the party mile and watch the whole city go off from one of the park hills at midnight.','Volkspark Friedrichshain Berlin'],
+ ['goldies','essen','Goldies','Kreuzberg, Oranienstraße','Smashed burgers and excellent loaded fries. Much better than the usual burger stops.','Goldies Smashburger Berlin'],
+ ['azzam','essen','Azzam','Neukölln, Sonnenallee','Hummus and fatteh the way Sonnenallee eats it. Cheap, fast, cash only.','Azzam Sonnenallee Berlin'],
+ ['ruyam','essen','Rüyam Gemüse Kebab','Schöneberg, Hauptstraße','The vegetable kebab locals actually queue for, without the tourist line.','Rüyam Gemüse Kebab Berlin'],
+ ['hamy','essen','Hamy Café','Neukölln, Hasenheide','Tiny Vietnamese canteen with a short daily menu, cheap and generous.','Hamy Cafe Hasenheide Berlin'],
+ ['konnopke','essen','Konnopke’s Imbiss','Prenzlauer Berg, under the U2','Currywurst stand under the elevated train, run by the same family since 1930.','Konnopkes Imbiss Berlin'],
+ ['dongxuan','essen','Dong Xuan Center','Lichtenberg','Vietnamese wholesale market with simple food stalls, close to Dark Matter.','Dong Xuan Center Berlin'],
+ ['liu','essen','Liu Nudelhaus','Noodles','Big bowls of fresh noodles, quick and cheap. One of your own favourites.','Liu Nudelhaus Berlin'],
+ ['lonmen','essen','Lon Men’s Noodle House','Charlottenburg, Kantstraße','Small Taiwanese noodle place, cheap and good.','Lon Mens Noodle House Berlin'],
+ ['zola','essen','Zola','Kreuzberg, Paul-Lincke-Ufer','Neapolitan pizza from a wood oven in a backyard. Perfect after Hard Wax next door.','Zola Pizza Berlin'],
+ ['markthalle','essen','Markthalle Neun','Kreuzberg','Old market hall with stalls and usually street food on Thursday evenings. Check before New Year’s Eve.','Markthalle Neun Berlin'],
+ ['five','snack','Five Elephant','Kreuzberg','Coffee roaster with probably the best known cheesecake in town.','Five Elephant Kreuzberg Berlin'],
+ ['brammibal','snack','Brammibal’s Donuts','several shops','Vegan donuts in lots of flavours.','Brammibals Donuts Berlin'],
+ ['albatross','snack','Albatross','Kreuzberg, Graefestraße','Neighbourhood bakery with great sourdough and croissants.','Albatross Bakery Berlin'],
+ ['bonanza','snack','Bonanza Coffee','Prenzlauer Berg, Oderberger Straße','One of the roasters that started Berlin’s coffee scene.','Bonanza Coffee Roasters Berlin'],
+ ['pfannkuchen','snack','Berliner Pfannkuchen','any bakery','The New Year’s Eve tradition. Careful: sometimes one is filled with mustard.',''],
+].map(a=>({sid:a[0],cat:a[1],name:a[2],where:a[3],desc:a[4],q:a[5],link:a[6]||(a[5]?M(a[5]):'')}));
+
+/* State */
+let items={},db=null,me='',filter='all',sfilter='all',query='',pending=[];
+try{me=localStorage.getItem('berlin-me')||''}catch(e){}
+const LKEY='berlin-places-local';
+const loadLocal=()=>{try{items=JSON.parse(localStorage.getItem(LKEY)||'{}')||{}}catch(e){items={}}};
+const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(items))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function put(id,obj){items[id]=obj;render();if(db){try{await db.set(id,obj)}catch(e){showStatus('Saving didn’t work: '+(e.code||e.message))}}else saveLocal()}
+async function del(id){delete items[id];render();if(db){try{await db.del(id)}catch(e){showStatus('Deleting didn’t work: '+(e.code||e.message))}}else saveLocal()}
+const showStatus=t=>{const s=$('status');s.textContent=t;s.classList.toggle('on',!!t)};
+
+/* Parse Google Maps text */
+function nameFromUrl(u){
+  try{const x=new URL(u);const m=x.pathname.match(/\/maps\/place\/([^/@]+)/);if(m)return decodeURIComponent(m[1].replace(/\+/g,' '));
+    const q=x.searchParams.get('q')||x.searchParams.get('query');if(q&&!/^-?\d+\.\d+,/.test(q))return q}catch(e){}return ''}
+function parse(text){
+  const out=[],re=/https?:\/\/\S+/g,t=text.replace(/\r/g,'');let last=0,m;
+  const push=(chunk,url)=>{const lines=chunk.split('\n').map(s=>s.trim()).filter(Boolean);
+    let name=lines[0]||'',note=lines.slice(1).join(', ');
+    if(name&&!note&&name.includes(',')){const p=name.split(',');name=p.shift().trim();note=p.join(',').trim()}
+    if(!name&&url)name=nameFromUrl(url);
+    if(!name&&!url)return;
+    out.push({name,note,url:url||'',cat:guess([name,note,url].join(' '))})};
+  if(!re.test(t)){t.split('\n').forEach(c=>c.trim()&&push(c,''));return out}
+  re.lastIndex=0;
+  while((m=re.exec(t))){push(t.slice(last,m.index),m[0].replace(/[),.]+$/,''));last=re.lastIndex}
+  const rest=t.slice(last).trim();if(rest)push(rest,'');
+  return out}
+function parseCSV(s){const rows=[];let r=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];
+  if(q){if(c=='"'){if(s[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}
+  const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(x=>x===k||x.startsWith(k));
+  const ti=ix('title'),no=ix('note'),ur=ix('url'),co=ix('comment');
+  return rows.filter(r=>r.some(Boolean)).map(r=>{const name=(r[ti]||'').trim()||nameFromUrl(r[ur]||''),note=[(r[no]||'').trim(),(r[co]||'').trim()].filter(Boolean).join(', '),url=(r[ur]||'').trim();return{name,note,url,cat:guess(name+' '+note+' '+url)}})}
+
+const catOpts=sel=>CATS.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.en)}</option>`).join('');
+const dayOpts=sel=>'<option value="">No day</option>'+DAYS.map(d=>`<option value="${d.id}"${d.id===sel?' selected':''}>${d.w.split(',')[0].slice(0,3)} ${d.d}</option>`).join('');
+const slotOpts=sel=>'<option value="">Any time</option>'+SLOTS.map(s=>`<option${s===sel?' selected':''}>${s}</option>`).join('');
+function renderPreview(){
+  $('preview').innerHTML=pending.map((p,i)=>`<div class="prow"><input type="text" data-pn="${i}" value="${esc(p.name)}" placeholder="Name of the place" aria-label="Name"><select data-pc="${i}" aria-label="Category">${catOpts(p.cat)}</select><button type="button" class="x" data-px="${i}" aria-label="Remove"><i class="ph ph-x"></i></button>${p.url||p.note?`<small>${esc([p.note,p.url].filter(Boolean).join('  '))}</small>`:''}</div>`).join('');
+  $('prev-acts').hidden=!pending.length}
+$('parse').addEventListener('click',()=>{const r=parse($('paste').value);if(!r.length){toast('Nothing found. Paste a link or a name.');return}pending=pending.concat(r);renderPreview()});
+$('csv').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(s=>{const r=parseCSV(s);pending=pending.concat(r);renderPreview();toast(r.length+' places read from the CSV')});e.target.value=''});
+$('preview').addEventListener('input',e=>{const i=e.target.dataset.pn;if(i!=null){pending[i].name=e.target.value;if(!pending[i].touched){const g=guess(e.target.value+' '+pending[i].note);pending[i].cat=g;e.target.parentNode.querySelector('select').value=g}}});
+$('preview').addEventListener('change',e=>{const i=e.target.dataset.pc;if(i!=null){pending[i].cat=e.target.value;pending[i].touched=1}});
+$('preview').addEventListener('click',e=>{const b=e.target.closest('[data-px]');if(b){pending.splice(+b.dataset.px,1);renderPreview()}});
+$('clear-prev').addEventListener('click',()=>{pending=[];renderPreview()});
+$('save-all').addEventListener('click',()=>{const ok=pending.filter(p=>p.name.trim());if(ok.length<pending.length){toast('Give every place a name first');return}
+  ok.forEach((p,i)=>put(uid(),{name:p.name.trim(),note:p.note,url:p.url,cat:p.cat,day:'',slot:'',time:'',by:me,done:false,fav:false,created:Date.now()+i}));
+  toast(ok.length===1?'Saved':ok.length+' places saved');pending=[];renderPreview();$('paste').value=''});
+
+/* List */
+const list=()=>Object.entries(items).map(([id,v])=>({id,...v}));
+const mapsOf=it=>/^https:\/\//.test(it.url||'')?it.url:M(it.name+' Berlin');
+function itemRow(it){
+  const sub=[it.note,it.by?'added by '+it.by:''].filter(Boolean).join(', ');
+  return `<div class="item${it.done?' done':''}">
+   <button type="button" class="nm" data-edit="${esc(it.id)}">${it.fav?'<i class="ph-fill ph-star" aria-label="Favourite"></i>':''}${esc(it.name)}</button>
+   ${sub?`<div class="sub">${esc(sub)}</div>`:''}
+   <div class="ctl"><select data-day="${esc(it.id)}" aria-label="Day for ${esc(it.name)}">${dayOpts(it.day)}</select><select data-slot="${esc(it.id)}" aria-label="Time of day for ${esc(it.name)}">${slotOpts(slotOf(it))}</select>
+   <span class="ic"><button type="button" class="ib" data-fav="${esc(it.id)}" aria-pressed="${!!it.fav}" aria-label="Favourite"><i class="${it.fav?'ph-fill':'ph'} ph-star"></i></button><button type="button" class="ib ok" data-done="${esc(it.id)}" aria-pressed="${!!it.done}" aria-label="Done"><i class="${it.done?'ph-fill':'ph'} ph-check-circle"></i></button><a class="ib" href="${esc(mapsOf(it))}" target="_blank" rel="noopener" aria-label="Open in Google Maps"><i class="ph ph-map-pin"></i></a></span></div></div>`}
+function renderList(){
+  const all=list(),qq=query.toLowerCase(),counts={};all.forEach(i=>counts[i.cat]=(counts[i.cat]||0)+1);
+  $('chips').innerHTML=`<button type="button" class="pill" data-f="all" aria-pressed="${filter==='all'}">All<sup>${all.length}</sup></button>`+CATS.filter(c=>counts[c.id]).map(c=>`<button type="button" class="pill" data-f="${c.id}" aria-pressed="${filter===c.id}">${esc(c.en)}<sup>${counts[c.id]}</sup></button>`).join('');
+  $('chips').hidden=!all.length;
+  const vis=all.filter(i=>(filter==='all'||i.cat===filter)&&(!qq||(i.name+' '+(i.note||'')).toLowerCase().includes(qq)));
+  $('list-count').textContent=all.length?all.length+(all.length===1?' place':' places'):'';
+  if(!all.length){$('list').innerHTML='<div class="empty"><img src="../img/bw/hackescher-markt-1910.jpg" alt="Hackescher Markt in 1910"><div><h3>Nothing collected yet</h3><p class="mut">Paste your first Google Maps link above, or pick a few places from the ideas.</p><div class="acts"><a class="btn" href="#ideas">Browse ideas</a></div></div></div>';return}
+  if(!vis.length){$('list').innerHTML='<p class="mut" style="padding:40px 0">Nothing matches that search.</p>';return}
+  $('list').innerHTML=CATS.map(c=>{const g=vis.filter(i=>i.cat===c.id).sort((a,b)=>(b.fav-a.fav)||(a.done-b.done)||(a.created-b.created));if(!g.length)return'';
+    return `<section class="group"><header><h3>${esc(c.en)} <em>/ ${esc(c.de)}</em></h3><span class="n">${g.length}</span></header><div class="items">${g.map(itemRow).join('')}</div></section>`}).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderList()}});
+$('q').addEventListener('input',e=>{query=e.target.value;renderList()});
+document.addEventListener('change',e=>{const t=e.target,id=t.dataset.day||t.dataset.slot;if(!id||!items[id])return;
+  const o={...items[id]};if(t.dataset.day!=null)o.day=t.value;else o.slot=t.value;put(id,o);
+  if(t.dataset.day!=null&&t.value){const d=DAYS.find(x=>x.id===t.value);toast('Planned for '+d.w.split(',')[0]+' '+d.d)}});
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]'),d=e.target.closest('[data-done]'),ed=e.target.closest('[data-edit]'),ad=e.target.closest('[data-add]'),tl=e.target.closest('[data-tile]');
+  if(f&&items[f.dataset.fav]){const o={...items[f.dataset.fav]};o.fav=!o.fav;put(f.dataset.fav,o)}
+  if(d&&items[d.dataset.done]){const o={...items[d.dataset.done]};o.done=!o.done;put(d.dataset.done,o);if(o.done)toast('Ticked off: '+o.name)}
+  if(ed&&items[ed.dataset.edit])openEdit(ed.dataset.edit);
+  if(ad){const s=SUGG.find(x=>x.sid===ad.dataset.add);if(s&&!onList(s)){put(uid(),{name:s.name,note:s.where,url:s.link,cat:s.cat,day:'',slot:'',time:'',by:me,done:false,fav:false,created:Date.now(),sid:s.sid});toast(s.name+' added to your list')}}
+  if(tl){sfilter=sfilter===tl.dataset.tile?'all':tl.dataset.tile;renderSugg();if(sfilter!=='all')$('sugg').scrollIntoView({block:'start'})}});
+
+/* Ideas */
+const onList=s=>list().some(i=>i.sid===s.sid||i.name.toLowerCase()===s.name.toLowerCase());
+const TILE=['t1','t2','t3','t2','t3','t1','t3','t1','t2','t2','t3'];
+function renderSugg(){
+  const cats=CATS.filter(c=>SUGG.some(s=>s.cat===c.id));
+  $('mosaic').innerHTML=cats.map((c,i)=>`<button type="button" class="tile ${TILE[i%TILE.length]}" data-tile="${c.id}" aria-pressed="${sfilter===c.id}"><div class="im"><img src="${c.img}" alt="" loading="lazy"></div><div class="cap"><b>${esc(c.en)}</b><span class="mut">${SUGG.filter(s=>s.cat===c.id).length} ideas</span></div></button>`).join('');
+  $('sugg').innerHTML=cats.filter(c=>sfilter==='all'||sfilter===c.id).map(c=>`<section class="idx"><header><h3>${esc(c.en)}<em>${esc(c.de)}</em></h3><div class="entries">${SUGG.filter(s=>s.cat===c.id).map(s=>`<article class="entry"><h4>${esc(s.name)}</h4><div class="where">${esc(s.where)}</div><p>${esc(s.desc)}</p><div class="acts">${onList(s)?'<span class="on"><i class="ph ph-check"></i>On your list</span>':`<button type="button" class="link" data-add="${s.sid}"><i class="ph ph-plus"></i>Add to list</button>`}${s.link?`<a class="link" href="${esc(s.link)}" target="_blank" rel="noopener"><i class="ph ph-${s.q?'map-pin':'arrow-up-right'}"></i>${s.q?'Map':'Open'}</a>`:''}</div></article>`).join('')}</div></header></section>`).join('')}
+
+/* Program */
+function renderDays(){
+  const all=list();
+  $('days').innerHTML=DAYS.map(d=>{
+    const g=all.filter(i=>i.day===d.id).sort((a,b)=>((SLOTS.indexOf(slotOf(a))+6)%6-(SLOTS.indexOf(slotOf(b))+6)%6)||(a.time||'99').localeCompare(b.time||'99'));
+    const rows=g.map(i=>`<div class="row"><span class="t">${esc(i.time||'')}</span><button type="button" data-edit="${esc(i.id)}">${i.done?'<i class="ph ph-check"></i> ':''}${esc(i.name)}</button><span class="c">${esc(CAT[i.cat]?.en||'')}</span><span class="s">${esc(slotOf(i))}</span></div>`).join('');
+    return `<div class="day${d.nye?' nye':''}"><div><div class="d">${d.d}</div><div class="w">${esc(d.w)}</div><div class="note">${esc(d.note)}</div></div><div>${rows||'<div class="free">Nothing planned yet.</div>'}</div></div>`}).join('');
+  const un=all.filter(i=>!i.day).sort((a,b)=>(b.fav-a.fav)||(a.created-b.created));
+  $('un-n').textContent=un.length||'';
+  $('unplanned').innerHTML=un.length?un.map(itemRow).join(''):'<p class="mut">Everything has a day.</p>'}
+
+function renderStats(){const a=list();$('st-all').textContent=a.length;$('st-plan').textContent=a.filter(i=>i.day).length;$('st-done').textContent=a.filter(i=>i.done).length}
+function render(){
+  const fe=document.activeElement;if(fe&&fe.tagName==='SELECT'&&fe.closest('.item'))return setTimeout(render,400);
+  renderList();renderSugg();renderDays();renderStats()}
+
+/* Edit sheet */
+let editing=null;
+$('e-cat').innerHTML=catOpts('mehr');$('e-slot').innerHTML=slotOpts('');
+function openEdit(id){editing=id;const i=items[id];$('e-name').value=i.name;$('e-note').value=i.note||'';$('e-cat').value=i.cat;$('e-url').value=i.url||'';$('e-day').innerHTML=dayOpts(i.day);$('e-slot').value=slotOf(i);$('e-time').value=i.time||'';$('dlg').classList.add('on');$('e-name').focus()}
+const closeEdit=()=>{$('dlg').classList.remove('on');editing=null};
+$('edit').addEventListener('submit',e=>{e.preventDefault();if(!editing)return;const o={...items[editing],name:$('e-name').value.trim()||items[editing].name,note:$('e-note').value.trim(),cat:$('e-cat').value,url:$('e-url').value.trim(),day:$('e-day').value,slot:$('e-slot').value,time:$('e-time').value};put(editing,o);closeEdit();toast('Saved')});
+$('e-cancel').addEventListener('click',closeEdit);
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeEdit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEdit()});
+$('e-del').addEventListener('click',()=>{if(!editing)return;const id=editing,old=items[id];closeEdit();del(id);toast('Deleted '+old.name,()=>put(id,old))});
+
+/* Toast */
+let tt;function toast(msg,undo){$('toast-t').textContent=msg;const u=$('toast-undo');u.hidden=!undo;u.onclick=()=>{undo&&undo();$('toast').classList.remove('on')};$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2200)}
+
+/* Who */
+const renderMe=()=>document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===me));
+document.querySelectorAll('[data-me]').forEach(b=>b.addEventListener('click',()=>{me=b.dataset.me;try{localStorage.setItem('berlin-me',me)}catch(e){}renderMe()}));
+renderMe();
+
+/* Views */
+const VIEWS=['list','ideas','program'];
+function show(scroll){let h=location.hash.slice(1);const imp=h==='import';if(!VIEWS.includes(h))h='list';
+  VIEWS.forEach(v=>{$('v-'+v).classList.toggle('on',v===h);const a=document.querySelector('.tabs a[data-v="'+v+'"]');if(v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(imp){$('import').scrollIntoView({block:'start'});$('import').classList.remove('flash');void $('import').offsetWidth;$('import').classList.add('flash');setTimeout(()=>$('paste').focus({preventScroll:true}),300)}
+  else if(scroll)$('v-'+h).scrollIntoView({block:'start'})}
+addEventListener('hashchange',()=>show(true));
+show(location.hash==='#import');
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',list().map(i=>({Name:i.name,Category:CAT[i.cat]?.en||'',Note:i.note||'',Day:(DAYS.find(d=>d.id===i.day)||{}).d||'',Slot:slotOf(i),Time:i.time||'',Done:i.done?'yes':'no',Favourite:i.fav?'yes':'no',Link:mapsOf(i),'Added by':i.by||''}))));
+
+/* Data: Firebase (Firestore + Google sign-in) */
+render();
+const FB='https://www.gstatic.com/firebasejs/11.0.2/';
+const gate=$('gate');
+function setWho(user,signOut){
+  const box=document.querySelector('.me');
+  if(!user){box.hidden=true;return}
+  box.hidden=false;box.innerHTML='';
+  const n=document.createElement('span');n.className='mut';n.textContent=(user.displayName||user.email||'').split(' ')[0];
+  const b=document.createElement('button');b.type='button';b.textContent='Sign out';b.addEventListener('click',signOut);
+  box.append(n,b)}
+(async()=>{
+  let cfg=null;
+  try{cfg=(await import('../firebase-config.js')).default}catch(e){}
+  if(!cfg||!cfg.apiKey||/PASTE/.test(cfg.apiKey)){loadLocal();render();document.querySelector('.me').hidden=false;showStatus('Not connected to the shared database yet, so entries stay in this browser only.');return}
+  const [{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+  const app=initializeApp(cfg),auth=A.getAuth(app),fs=F.getFirestore(app),col=F.collection(fs,'places');
+  db={set:(id,o)=>F.setDoc(F.doc(fs,'places',id),o),del:id=>F.deleteDoc(F.doc(fs,'places',id))};
+  let unsub=null;
+  $('gate-btn').addEventListener('click',async()=>{$('gate-err').textContent='';try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(e){try{await A.signInWithRedirect(auth,new A.GoogleAuthProvider())}catch(e2){$('gate-err').textContent='Sign-in didn’t work: '+(e2.code||e2.message)}}});
+  A.onAuthStateChanged(auth,user=>{
+    if(unsub){unsub();unsub=null}
+    if(!user){items={};render();gate.hidden=false;setWho(null);return}
+    gate.hidden=true;me=(user.displayName||'').split(' ')[0]||user.email;setWho(user,()=>A.signOut(auth));
+    const tmo=setTimeout(()=>showStatus('The shared list is taking a while to load. Reloading usually helps.'),10000);
+    unsub=F.onSnapshot(col,snap=>{clearTimeout(tmo);showStatus('');const n={};snap.docs.forEach(d=>n[d.id]=d.data());items=n;render()},
+      err=>{clearTimeout(tmo);if(err.code==='permission-denied'){gate.hidden=false;$('gate-err').textContent='This Google account ('+(user.email||'')+') isn’t on the list. Sign in with the account Julian added.';A.signOut(auth)}else showStatus('The shared list couldn’t be loaded: '+err.code)});
+  });
+})();
+}
+</script>
+
+</body>
+</html>
