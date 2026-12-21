@@ -1,10 +1,9 @@
 // Firebase web config (not secret: access is protected by Firestore rules + Google sign-in).
-// Replace with the config from Firebase console > Project settings > Your apps > Web app.
 export default {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCbwIZ5E-caUYeE5XgDixV8xtDL9XlSJ2M",
+  authDomain: "berlin-archive.firebaseapp.com",
+  projectId: "berlin-archive",
+  storageBucket: "berlin-archive.firebasestorage.app",
+  messagingSenderId: "91403026360",
+  appId: "1:91403026360:web:32637dc1e7d893fd4ad94d"
 };
