@@ -241,6 +241,10 @@ h1 em,h2 em,h3 em{opacity:1!important}
 .hero .dates{color:var(--ink)}
 /* Collage: only the strong shapes (sun behind the gate, red print rectangle on the big photo) */
 .plates .big::after{display:block;background:var(--red);mix-blend-mode:screen;left:auto;right:12%;top:14%;width:30%;height:46%}
+.tile:nth-child(2) .im{position:relative}
+.tile:nth-child(2) .im::after{content:"";position:absolute;pointer-events:none;width:44%;aspect-ratio:1;border-radius:50%;background:var(--red);right:-8%;bottom:-8%}
+.closing{position:relative}
+.closing::after{content:"";position:absolute;pointer-events:none;background:var(--red);mix-blend-mode:screen;left:6%;top:10%;width:20%;height:32%}
 .overview{background:var(--red);color:var(--dark)}
 .overview h2{color:var(--dark)}
 .overview .imp{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
