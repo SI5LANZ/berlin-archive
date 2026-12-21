@@ -20,7 +20,7 @@ OVERRIDE = """
 /* ===== Version 2: red monochrome ===== */
 :root{--bg:light-dark(#DDD9D1,#1B1918);--ink:light-dark(#E8341F,#FF5A43);--muted:light-dark(#E8341F,#FF5A43);
   --blue:light-dark(#E8341F,#FF5A43);--cobalt:#E8341F;--red:#E8341F;--dark:#1B1918;
-  --rule:light-dark(#E8341F,#FF5A43);--hair:light-dark(rgba(232,52,31,.45),rgba(255,90,67,.45));--field:light-dark(rgba(232,52,31,.07),rgba(255,90,67,.08))}
+  --solid:light-dark(#1B1918,#EDE9E1);--onsolid:light-dark(#EDE9E1,#1B1918);--rule:light-dark(#E8341F,#FF5A43);--hair:light-dark(rgba(232,52,31,.45),rgba(255,90,67,.45));--field:light-dark(rgba(232,52,31,.07),rgba(255,90,67,.08))}
 body{font-size:14.5px}
 .mut,.sub,.where,.note,.n,.cap span,.hero p,.steps,label.lab,.free,.row .t,.row .c,.row .s{color:var(--ink)!important;opacity:.85}
 h1,h2,h3{letter-spacing:-.04em}
@@ -31,7 +31,7 @@ h1 em,h2 em,h3 em{opacity:1!important}
 .tabs a[aria-current=page]{opacity:1}
 .me button{border-color:var(--hair);color:var(--ink)}
 .me button[aria-pressed=true]{background:var(--red);color:var(--bg)}
-#imp-top{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
+#imp-top{background:var(--solid);border-color:var(--solid);color:var(--onsolid)}
 .gate .sun{display:none}
 .gate img{filter:grayscale(1) contrast(1.1)}
 .hero h1{font-size:clamp(56px,11vw,150px)}
@@ -41,7 +41,7 @@ h1 em,h2 em,h3 em{opacity:1!important}
 .overview h2{color:var(--dark)}
 .overview .imp{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
 .btn{background:var(--red);border-color:var(--red);color:#fff}
-.btn.red{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
+.btn.red{background:var(--solid);border-color:var(--solid);color:var(--onsolid)}
 .link{color:var(--ink)}
 textarea{border-bottom-color:var(--red)}
 .pill{border-color:var(--hair);color:var(--ink)}
@@ -49,12 +49,12 @@ textarea{border-bottom-color:var(--red)}
 .item .nm,.entry h4,.row button{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;color:var(--ink)}
 .item .nm{font-size:24px}.entry h4{font-size:22px}.row button{font-size:17px;text-transform:uppercase;letter-spacing:-.01em}
 .ib{color:var(--ink)}
-.ib[aria-pressed=true],.ib.ok[aria-pressed=true]{color:var(--dark)}
+.ib[aria-pressed=true],.ib.ok[aria-pressed=true]{color:var(--solid)}
 .tile .cap b,.tile[aria-pressed=true] .cap b{color:var(--ink)}
 .tile .im{background:var(--dark)}
-.tile[aria-pressed=true] .im{outline-color:var(--dark)}
+.tile[aria-pressed=true] .im{outline-color:var(--solid)}
 .tile .cap{text-transform:uppercase;font-size:11px;letter-spacing:.02em}
-.entry .on{color:var(--dark)}
+.entry .on{color:var(--solid)}
 /* Program as a red ruled table */
 .days{border-top:1.5px solid var(--rule)}
 .day{border-bottom:1px solid var(--rule)}
@@ -65,7 +65,7 @@ textarea{border-bottom-color:var(--red)}
 .day.nye .row{border-color:rgba(27,25,24,.35)}
 .closing p{background:var(--red);color:var(--dark)}
 .sheet form{border-top-color:var(--red)}
-.toast{background:var(--dark);color:#DDD9D1}
+.toast{background:var(--solid);color:var(--onsolid)}
 .signin-in img{filter:grayscale(1)}
 """
 s = s.replace("</style>", OVERRIDE + "</style>", 1)
