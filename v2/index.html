@@ -217,23 +217,31 @@ footer a{color:inherit}
   .row{grid-template-columns:48px minmax(0,1fr) auto}.row .s{display:none}
   .add{gap:24px}
 }
+@media(min-width:600px) and (max-width:860px){
+  .items,.entries{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .t1 .im,.t2 .im,.t3 .im{aspect-ratio:3/4}
+  .day{grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:24px}
+}
+@media(max-width:599px){.group>header{flex-wrap:wrap}.group h3 em{display:block;margin:6px 0 0}}
 @media(max-width:520px){.bar .wrap{gap:10px}.tabs{gap:12px}.me span{display:none}.me button{padding:0 9px}#imp-top{padding:0 10px}#imp-top i{display:none}.tabs a{font-size:12.5px}.mark{display:none}}
 @media(prefers-reduced-motion:reduce){.toast,.tile img,.btn{transition:none}}
 
 /* ===== Version 2: red monochrome ===== */
-:root{--bg:light-dark(#DDD9D1,#1B1918);--ink:light-dark(#E8341F,#FF5A43);--muted:light-dark(#E8341F,#FF5A43);
-  --blue:light-dark(#E8341F,#FF5A43);--cobalt:#E8341F;--red:#E8341F;--dark:#1B1918;
+:root{--bg:light-dark(#DDD9D1,#1B1918);--ink:light-dark(#B5240F,#FF6A55);--muted:light-dark(#B5240F,#FF6A55);
+  --blue:light-dark(#E8341F,#FF5A43);--cobalt:#E8341F;--red:#E8341F;--dark:#0E0C0B;
+  --btnbg:light-dark(#B5240F,#FF5A43);--btnfg:light-dark(#FFFFFF,#1B1918);
   --solid:light-dark(#1B1918,#EDE9E1);--onsolid:light-dark(#EDE9E1,#1B1918);--rule:light-dark(#E8341F,#FF5A43);--hair:light-dark(rgba(232,52,31,.45),rgba(255,90,67,.45));--field:light-dark(rgba(232,52,31,.07),rgba(255,90,67,.08))}
 body{font-size:14.5px}
-.mut,.sub,.where,.note,.n,.cap span,.hero p,.steps,label.lab,.free,.row .t,.row .c,.row .s{color:var(--ink)!important;opacity:.85}
+.mut,.sub,.where,.note,.n,.cap span,.hero p,.steps,label.lab,.free,.row .t,.row .c,.row .s{color:var(--ink)!important;opacity:1}
 h1,h2,h3{letter-spacing:-.04em}
 h1 em,h2 em,h3 em{opacity:1!important}
 .mark i,.mark i:nth-child(2),.mark i:nth-child(3){background:var(--red)}
 .mark i:nth-child(2){background:none;border:1.5px solid var(--red)}
-.tabs a{color:var(--ink);opacity:.6;text-transform:uppercase;font-size:11.5px;font-weight:500;letter-spacing:.02em}
-.tabs a[aria-current=page]{opacity:1}
+.tabs a{color:var(--ink);text-transform:uppercase;font-size:12px;font-weight:500;letter-spacing:.02em}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
 .me button{border-color:var(--hair);color:var(--ink)}
-.me button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.me button[aria-pressed=true]{background:var(--btnbg);border-color:var(--btnbg);color:var(--btnfg)}
 #imp-top{background:var(--solid);border-color:var(--solid);color:var(--onsolid)}
 .gate .sun{display:block;background:var(--red)}
 .gate img{filter:grayscale(1) contrast(1.1)}
@@ -248,13 +256,17 @@ h1 em,h2 em,h3 em{opacity:1!important}
 @media(max-width:860px){.closing::after{left:auto;right:6%}}
 .overview{background:var(--red);color:var(--dark)}
 .overview h2{color:var(--dark)}
-.overview .imp{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
-.btn{background:var(--red);border-color:var(--red);color:#fff}
+.overview .imp{background:var(--dark);border-color:var(--dark);color:#EDE9E1}
+.overview p,.overview .nums span{color:var(--dark)!important;opacity:1}
+.status{color:var(--ink)}
+.pill sup,.pill[aria-pressed=true] sup{opacity:1;font-size:11.5px}
+h1 em,h2 em,h3 em{color:var(--ink)}
+.btn{background:var(--btnbg);border-color:var(--btnbg);color:var(--btnfg)}
 .btn.red{background:var(--solid);border-color:var(--solid);color:var(--onsolid)}
 .link{color:var(--ink)}
 textarea{border-bottom-color:var(--red)}
 .pill{border-color:var(--hair);color:var(--ink)}
-.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pill[aria-pressed=true]{background:var(--btnbg);border-color:var(--btnbg);color:var(--btnfg)}
 .item .nm,.entry h4,.row button{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;color:var(--ink)}
 .item .nm{font-size:24px}.entry h4{font-size:22px}.row button{font-size:17px;text-transform:uppercase;letter-spacing:-.01em}
 .ib{color:var(--ink)}
@@ -262,7 +274,7 @@ textarea{border-bottom-color:var(--red)}
 .tile .cap b,.tile[aria-pressed=true] .cap b{color:var(--ink)}
 .tile .im{background:var(--dark)}
 .tile[aria-pressed=true] .im{outline-color:var(--solid)}
-.tile .cap{text-transform:uppercase;font-size:11px;letter-spacing:.02em}
+.tile .cap{text-transform:uppercase;font-size:12px;letter-spacing:.02em}
 .entry .on{color:var(--solid)}
 /* Program as a red ruled table */
 .days{border-top:1.5px solid var(--rule)}
@@ -270,7 +282,7 @@ textarea{border-bottom-color:var(--red)}
 .day .d{color:var(--ink)}
 .row{border-bottom:1px solid var(--hair)}
 .day.nye{background:var(--red);color:var(--dark)}
-.day.nye .d,.day.nye .note,.day.nye .w,.day.nye .row .t,.day.nye .row .c,.day.nye .free,.day.nye .row button{color:var(--dark)!important}
+.day.nye .d,.day.nye .note,.day.nye .w,.day.nye .row .t,.day.nye .row .c,.day.nye .row .s,.day.nye .free,.day.nye .row button{color:var(--dark)!important}
 .day.nye .row{border-color:rgba(27,25,24,.35)}
 .closing p{background:var(--red);color:var(--dark)}
 .sheet form{border-top-color:var(--red)}
@@ -354,7 +366,7 @@ textarea{border-bottom-color:var(--red)}
 </main>
 
 <div class="wrap">
-  <div class="closing"><img src="../img/parochialstrasse-1831.jpg" alt="Parochialstraße in Berlin, painted by Eduard Gaertner in 1831" loading="lazy"><p>Six days, one city, all the places we've been saving.</p></div>
+  <div class="closing"><img src="../img/bw/parochialstrasse-1831.jpg" alt="Parochialstraße in Berlin, painted by Eduard Gaertner in 1831" loading="lazy"><p>Six days, one city, all the places we've been saving.</p></div>
   <footer><span>Images from the Internet Archive, including Tekniska museet Stockholm and The Met Open Access (Eduard Gaertner, 1831 and 1847).</span><a href="https://archive.org/details/image?tab=collection&amp;query=berlin">archive.org</a></footer>
 </div>
 
@@ -390,13 +402,13 @@ const CATS=[
  {id:'second',en:'Second hand',de:'Vintage and flea markets',img:'../img/bw/hackescher-markt-1910.jpg'},
  {id:'platten',en:'Records',de:'Vinyl shops',img:'../img/bw/strasse-1910-red.jpg'},
  {id:'analog',en:'Analog',de:'Cameras and film',img:'../img/bw/pariser-platz-1886.jpg'},
- {id:'kunst',en:'Art',de:'Exhibitions',img:'../img/parochialstrasse-1831.jpg'},
+ {id:'kunst',en:'Art',de:'Exhibitions',img:'../img/bw/parochialstrasse-1831.jpg'},
  {id:'erlebnis',en:'Experience',de:'Immersive shows',img:'../img/bw/nationaltheater-skizze.jpg'},
  {id:'jazz',en:'Jazz & live',de:'Live music',img:'../img/bw/schoeneberg-1910.jpg'},
  {id:'club',en:'Club',de:'Electronic music',img:'../img/bw/alex-bahnhof.jpg'},
  {id:'kino',en:'Cinema',de:'Film nights',img:'../img/bw/gate-1901.jpg'},
- {id:'kultur',en:'Culture',de:'Landmarks and memory',img:'../img/dom-postkarte.jpg'},
- {id:'essen',en:'Food',de:'Honest and cheap',img:'../img/ephraim-palais-1847.jpg'},
+ {id:'kultur',en:'Culture',de:'Landmarks and memory',img:'../img/bw/dom-postkarte.jpg'},
+ {id:'essen',en:'Food',de:'Honest and cheap',img:'../img/bw/ephraim-palais-1847.jpg'},
  {id:'snack',en:'Snacks',de:'Cafés and sweets',img:'../img/bw/markt-detail.jpg'},
  {id:'bar',en:'Bars',de:'Drinks',img:'../img/bw/strasse-1910.jpg'},
  {id:'mehr',en:'Misc',de:'Everything else',img:'../img/bw/hackescher-markt-1910.jpg'}];

@@ -217,6 +217,13 @@ footer a{color:inherit}
   .row{grid-template-columns:48px minmax(0,1fr) auto}.row .s{display:none}
   .add{gap:24px}
 }
+@media(min-width:600px) and (max-width:860px){
+  .items,.entries{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .t1 .im,.t2 .im,.t3 .im{aspect-ratio:3/4}
+  .day{grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:24px}
+}
+@media(max-width:599px){.group>header{flex-wrap:wrap}.group h3 em{display:block;margin:6px 0 0}}
 @media(max-width:520px){.bar .wrap{gap:10px}.tabs{gap:12px}.me span{display:none}.me button{padding:0 9px}#imp-top{padding:0 10px}#imp-top i{display:none}.tabs a{font-size:12.5px}.mark{display:none}}
 @media(prefers-reduced-motion:reduce){.toast,.tile img,.btn{transition:none}}
 </style>

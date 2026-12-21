@@ -18,19 +18,20 @@ s = s.replace("<title>Berlin Archive</title>", "<title>Berlin Archive (red)</tit
 
 OVERRIDE = """
 /* ===== Version 2: red monochrome ===== */
-:root{--bg:light-dark(#DDD9D1,#1B1918);--ink:light-dark(#E8341F,#FF5A43);--muted:light-dark(#E8341F,#FF5A43);
-  --blue:light-dark(#E8341F,#FF5A43);--cobalt:#E8341F;--red:#E8341F;--dark:#1B1918;
+:root{--bg:light-dark(#DDD9D1,#1B1918);--ink:light-dark(#B5240F,#FF6A55);--muted:light-dark(#B5240F,#FF6A55);
+  --blue:light-dark(#E8341F,#FF5A43);--cobalt:#E8341F;--red:#E8341F;--dark:#0E0C0B;
+  --btnbg:light-dark(#B5240F,#FF5A43);--btnfg:light-dark(#FFFFFF,#1B1918);
   --solid:light-dark(#1B1918,#EDE9E1);--onsolid:light-dark(#EDE9E1,#1B1918);--rule:light-dark(#E8341F,#FF5A43);--hair:light-dark(rgba(232,52,31,.45),rgba(255,90,67,.45));--field:light-dark(rgba(232,52,31,.07),rgba(255,90,67,.08))}
 body{font-size:14.5px}
-.mut,.sub,.where,.note,.n,.cap span,.hero p,.steps,label.lab,.free,.row .t,.row .c,.row .s{color:var(--ink)!important;opacity:.85}
+.mut,.sub,.where,.note,.n,.cap span,.hero p,.steps,label.lab,.free,.row .t,.row .c,.row .s{color:var(--ink)!important;opacity:1}
 h1,h2,h3{letter-spacing:-.04em}
 h1 em,h2 em,h3 em{opacity:1!important}
 .mark i,.mark i:nth-child(2),.mark i:nth-child(3){background:var(--red)}
 .mark i:nth-child(2){background:none;border:1.5px solid var(--red)}
-.tabs a{color:var(--ink);opacity:.6;text-transform:uppercase;font-size:11.5px;font-weight:500;letter-spacing:.02em}
-.tabs a[aria-current=page]{opacity:1}
+.tabs a{color:var(--ink);text-transform:uppercase;font-size:12px;font-weight:500;letter-spacing:.02em}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
 .me button{border-color:var(--hair);color:var(--ink)}
-.me button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.me button[aria-pressed=true]{background:var(--btnbg);border-color:var(--btnbg);color:var(--btnfg)}
 #imp-top{background:var(--solid);border-color:var(--solid);color:var(--onsolid)}
 .gate .sun{display:block;background:var(--red)}
 .gate img{filter:grayscale(1) contrast(1.1)}
@@ -45,13 +46,17 @@ h1 em,h2 em,h3 em{opacity:1!important}
 @media(max-width:860px){.closing::after{left:auto;right:6%}}
 .overview{background:var(--red);color:var(--dark)}
 .overview h2{color:var(--dark)}
-.overview .imp{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
-.btn{background:var(--red);border-color:var(--red);color:#fff}
+.overview .imp{background:var(--dark);border-color:var(--dark);color:#EDE9E1}
+.overview p,.overview .nums span{color:var(--dark)!important;opacity:1}
+.status{color:var(--ink)}
+.pill sup,.pill[aria-pressed=true] sup{opacity:1;font-size:11.5px}
+h1 em,h2 em,h3 em{color:var(--ink)}
+.btn{background:var(--btnbg);border-color:var(--btnbg);color:var(--btnfg)}
 .btn.red{background:var(--solid);border-color:var(--solid);color:var(--onsolid)}
 .link{color:var(--ink)}
 textarea{border-bottom-color:var(--red)}
 .pill{border-color:var(--hair);color:var(--ink)}
-.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pill[aria-pressed=true]{background:var(--btnbg);border-color:var(--btnbg);color:var(--btnfg)}
 .item .nm,.entry h4,.row button{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;color:var(--ink)}
 .item .nm{font-size:24px}.entry h4{font-size:22px}.row button{font-size:17px;text-transform:uppercase;letter-spacing:-.01em}
 .ib{color:var(--ink)}
@@ -59,7 +64,7 @@ textarea{border-bottom-color:var(--red)}
 .tile .cap b,.tile[aria-pressed=true] .cap b{color:var(--ink)}
 .tile .im{background:var(--dark)}
 .tile[aria-pressed=true] .im{outline-color:var(--solid)}
-.tile .cap{text-transform:uppercase;font-size:11px;letter-spacing:.02em}
+.tile .cap{text-transform:uppercase;font-size:12px;letter-spacing:.02em}
 .entry .on{color:var(--solid)}
 /* Program as a red ruled table */
 .days{border-top:1.5px solid var(--rule)}
@@ -67,7 +72,7 @@ textarea{border-bottom-color:var(--red)}
 .day .d{color:var(--ink)}
 .row{border-bottom:1px solid var(--hair)}
 .day.nye{background:var(--red);color:var(--dark)}
-.day.nye .d,.day.nye .note,.day.nye .w,.day.nye .row .t,.day.nye .row .c,.day.nye .free,.day.nye .row button{color:var(--dark)!important}
+.day.nye .d,.day.nye .note,.day.nye .w,.day.nye .row .t,.day.nye .row .c,.day.nye .row .s,.day.nye .free,.day.nye .row button{color:var(--dark)!important}
 .day.nye .row{border-color:rgba(27,25,24,.35)}
 .closing p{background:var(--red);color:var(--dark)}
 .sheet form{border-top-color:var(--red)}
