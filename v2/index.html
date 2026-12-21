@@ -239,21 +239,8 @@ h1 em,h2 em,h3 em{opacity:1!important}
 .gate img{filter:grayscale(1) contrast(1.1)}
 .hero h1{font-size:clamp(56px,11vw,150px)}
 .hero .dates{color:var(--ink)}
-/* Collage: red circles and rectangles over B/W photos */
+/* Collage: only the strong shapes (sun behind the gate, red print rectangle on the big photo) */
 .plates .big::after{display:block;background:var(--red);mix-blend-mode:screen;left:auto;right:12%;top:14%;width:30%;height:46%}
-.plates .big::before{content:"";position:absolute;z-index:1;width:22%;aspect-ratio:1;border-radius:50%;background:var(--red);left:8%;bottom:10%;mix-blend-mode:screen}
-.plates .small{position:relative}
-.plates .small::after{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:var(--red);right:-6%;top:-12%}
-.tile .im{position:relative}
-.tile .im::after{content:"";position:absolute;pointer-events:none;background:var(--red)}
-.tile:nth-child(3n+1) .im::after{left:12%;top:14%;width:38%;height:30%}
-.tile:nth-child(3n+2) .im::after{width:46%;aspect-ratio:1;border-radius:50%;right:-8%;bottom:-8%}
-.tile:nth-child(3n) .im::after{width:30%;height:58%;left:0;bottom:0}
-.empty>img{box-shadow:none}
-.empty{position:relative}
-.closing{position:relative}
-.closing::after{content:"";position:absolute;width:clamp(90px,14vw,190px);aspect-ratio:1;border-radius:50%;background:var(--solid);left:calc(58.33% - clamp(45px,7vw,95px));top:12%}
-@media(max-width:860px){.closing::after{left:auto;right:8%;top:auto;bottom:calc(100% - 300px)}}
 .overview{background:var(--red);color:var(--dark)}
 .overview h2{color:var(--dark)}
 .overview .imp{background:var(--dark);border-color:var(--dark);color:#DDD9D1}
